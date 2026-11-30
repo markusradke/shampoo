@@ -58,6 +58,7 @@ get_track_category_probabilities <- function(
   #' @param chosen_k An integer specifying the number of genre categories to consider in the final mapping. The function will use the final mapping corresponding to the chosen_k value to calculate the probabilities of each track belonging to each genre category.
   #' @return A data frame containing the probabilities of each track belonging to each genre category. The data frame also contains the most likely genre category for each track and the corresponding probability of that category. As a tiebreaker and favoring a more nuanced picture, the function will choose the genre that is mentioned least often in the dataset if there is a tie in probabilities for a track across multiple categories.
   #' @seealso \link{get_normalized_vote_matrix} and \link{get_genre_categories_from_graph} for obtaining the required input parameters.
+  #' @noRd
   n_tags <- nrow(res_list$mappings[[1]])
   if (chosen_k < 1 || chosen_k > n_tags) {
     stop("chosen_k must correspond to an available category state.")
@@ -94,6 +95,7 @@ get_track_category_probabilities <- function(
 
 get_category_probability_matrix <- function(P, res_list, chosen_k) {
   #' Get the track × category probability matrix of the state with `chosen_k` categories.
+  #' @noRd
   state <- nrow(res_list$mappings[[1]]) - chosen_k + 1
   final_genres <- res_list$final_genres[[state]]
   as.matrix(P %*% t(res_list$mappings[[state]][final_genres, , drop = FALSE]))
@@ -102,6 +104,7 @@ get_category_probability_matrix <- function(P, res_list, chosen_k) {
 prepare_assignment_votes <- function(data, categories) {
   #' Align long tag data to the known tags of `categories`.
   #' @return A list with the track info of `prepare_assignment_track_info()`, the normalized vote matrix `P` of the recognized tracks, and its `tiebreak_order`.
+  #' @noRd
   known_tags <- get_category_tags(categories)
   track_info <- prepare_assignment_track_info(
     prepare_long_tag_data(data),
@@ -121,6 +124,7 @@ get_tag_name_ranks_for_size_tiebreaking <- function(P) {
 
 calculate_winners <- function(track_mapping, tiebreak_order) {
   #' Get the column index of the dominant category per track. Ties are won by the category ranked first in `tiebreak_order`.
+  #' @noRd
   tiebreak_columns <- order(match(
     colnames(track_mapping),
     names(tiebreak_order)

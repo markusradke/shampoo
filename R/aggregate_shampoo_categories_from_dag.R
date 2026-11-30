@@ -25,6 +25,7 @@ get_genre_categories_from_graph <- function(
   #' - final_genres: A list of vectors representing the final genre categories at each step of the folding process. Each vector contains the names of the genre categories that remain after processing a given number of tags.
   #' @details The function processes the genre tags in the specified order (or based on sizes if no order is provided) and iteratively folds the DAG by merging subgenres into their supergenres. The resulting mappings, weights, and sizes are stored at each step of the process, allowing for analysis of the genre category structure at different levels of granularity. Mapping matrices are initialized as identity matrices, and weights are normalized to ensure that all out edges from a node sum to 1. Folding a genre moves its rows in the mapping and weight matrices to its supergenres, weighted by the edges to them. The track category probabilities are updated in the same way, but only for tracks with a share in the folded genre, and their dominant categories determine the sizes. The process continues until all genre tags have been processed, resulting in a final mapping of genre tags to genre categories. If you are interested in a specific set of genre tags, place it last in the processing order, and the function will return the mapping for that set of genre tags. The processing order of other genre tags before that does not matter for the final mapping of the specific set of genre tags, but it may affect the intermediate mappings and sizes of the genre categories.
   #' @seealso \link{get_normalized_vote_matrix} and \link{get_tag_dag_from_normalized_votes} for obtaining the required input parameters.
+  #' @noRd
   tags <- colnames(P)
   if (is.null(terminal_nodes)) {
     terminal_nodes <- get_terminal_nodes(dag$graph)
@@ -133,6 +134,7 @@ select_next_genre <- function(sizes, generality, candidates, lambda) {
 
 fold_genre_rows <- function(matrix, genre, parents, parent_weights) {
   #' Move the row of a folded genre to its parent rows, weighted by the edges from the genre to its parents.
+  #' @noRd
   matrix[parents, ] <- matrix[parents, , drop = FALSE] +
     outer(parent_weights, matrix[genre, ])
   matrix[genre, ] <- 0

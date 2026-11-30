@@ -18,13 +18,8 @@
 </p>
 <!-- badges: end -->
 
-## Paper
-
->[!NOTE]
-> Paper details will be added upon publication.
-
 ### Abstract
-Despite playlists’ popularity on streaming platforms, popular music genres remain a primary orientation scheme among listeners, industry, and researchers. Categorical genre assignments underpin foundational empirical musicological research, but ‘correct’ genre labels are often contested, raising concerns about reliability, validity, and comparability of research results. Contrarily, popular music studies have emphasized the listener-dependent and hierarchical nature of genre assignments – they may be considered as implicit majority voting results of a listener community. Adopting this notion, we present a methodology to assign genre categories based on folksonomy genre votes (SHAMPOO) and demonstrate its feasibility when used with MusicBrainz and 170,039 frequently listened tracks in Germany across the past 50 years (POPTRAG). The resulting hierarchical network for popular music in Germany comprises 434 genres that can be rescaled to any desired number of categories by exploiting latent hierarchical relationships in community tags. Subsequentially, we demonstrate reliability and validity of the procedure. Finally, for tracks lacking community votes, we develop machine learning classifiers at multiple granularity levels using freely-available music features and metadata from online databases. Exemplary results indicate our approach can assign an appropriate genre category to virtually any popular music track, representing listeners’ perspective in a transparent, reproducible, and intersubjectively comprehensible way. 
+Music genres form a primary orientation scheme for listeners, music industry, and researchers. Categorical genre assignments underpin musicological research, music marketing and everyday discourse on music, but ‘correct’ genre labels are often contested, raising concerns about reliability, validity, and comparability of research results. In contrast, popular music studies have emphasized the listener-dependent and hierarchical nature of genre assignments – they may be considered as implicit majority judgments of a listener community. Adopting this notion, we present a novel methodology to assign genre categories based on community tags from a genre folksonomy (SHAMPOO) and demonstrate its feasibility when used with MusicBrainz and 170,039 selected tracks from POPTRAG, a corpus of frequently listened tracks in Germany across the past 50 years. The resulting hierarchical network for popular music in Germany comprises 434 genres that can be rescaled to any desired number of categories by exploiting latent hierarchical relationships derived from community tags. Subsequently, we demonstrate reliability and validity of the procedure. Finally, for tracks lacking community tags, we develop machine learning classifiers at multiple granularity levels using freely available music features and metadata from online databases. Our case study results for the German music market demonstrate how the approach can also successfully tackle diversity issues increasingly discussed in music information retrieval research and provides a genre assignment representing listeners’ perspective in a transparent, reproducible, and intersubjectively comprehensible way. 
 
 ## Repository layout
 This repository contains both, an R package containing the SHAMPOO algorithm functions and an analysis pipeline for an exemplary analysis of a corpus of popular music that was frequently listend to in Germany of the past 50 years (POPTRAG).
@@ -70,8 +65,6 @@ Further files:
 >[!IMPORTANT]
 > For running the replication you need additional data, please refer to the [Data Availability Section](#data-availability) below.
 
->[!NOTE]
-> A link to the paper describing the analysis will be added upon publication.
 
 ## Data Availability
 
@@ -230,4 +223,4 @@ Code is licensed under **CC BY 4.0**.
 ## Contact the author
 Markus Radke
 
-[markus.radke@tu-berlin.de](mailto::markus.radke@tu-berlin.de)
+[markus.radke@tu-berlin.de](mailto:markus.radke@tu-berlin.de)
